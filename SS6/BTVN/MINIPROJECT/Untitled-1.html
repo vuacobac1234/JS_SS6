@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let username = "";
+        let password = "";
+        let loginCount = 0;
+        let isLogin = false;
+
+        while (loginCount < 3) {
+            username = prompt("Nhập tài khoản:");
+            password = prompt("Nhập mật khẩu:");
+
+            if (username === "admin" && password === "12345") {
+                isLogin = true;
+                break;
+            } else {
+                loginCount++;
+                alert("Sai tài khoản hoặc mật khẩu");
+            }
+        }
+
+        if (!isLogin) {
+            alert("Tài khoản đã bị khóa");
+        } else {
+            let libraries = ["Toán", "Văn", "Anh"];
+            let choice;
+
+            while (true) {
+                choice = Number(prompt(
+                    `================== MENU ===================
+                        1. Nhập thêm lô sách mới
+                        2. Hiển thị danh sách sách
+                        3. Tìm kiếm sách
+                        4. Cập nhật tên sách
+                        5. Đảo ngược thứ tự kệ sách
+                        6. Nhập kho từ nguồn khác
+                        7. Thoát chương trình
+                    ===========================================
+                    Lựa chọn của bạn:`));
+
+                switch (choice) {
+                    case 1:
+                        let input = prompt("Nhập tên các sách, cách nhau bằng dấu phẩy:");
+                        let newBooks = input.split(",");
+                        let count = 0;
+                        for (let i = 0; i < newBooks.length; i++) {
+                            let book = newBooks[i].trim();
+                            if (book !== "") {
+                                libraries.push(book);
+                                count++;
+                            }
+                        }
+                        console.log("Đã thêm " + count + " sách vào kho");
+                        break;
+
+                    case 2:
+                        if (libraries.length === 0) {
+                            console.log("Kho sách trống");
+                        } else {
+                            for (let i = 0; i < libraries.length; i++) {
+                                console.log((i + 1) + ". " + libraries[i]);
+                            }
+                        }
+                        break;
+
+                    case 3:
+                        let search = prompt("Nhập tên sách cần tìm:");
+                        let found = false;
+                        for (let i = 0; i < libraries.length; i++) {
+                            if (libraries[i] === search) {
+                                console.log("Sách " + search + " được tìm thấy tại vị trí " + i);
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            console.log("Không tìm thấy");
+                        }
+                        break;
+
+                    case 4:
+                        let oldName = prompt("Nhập tên sách cần sửa:");
+                        let newName = prompt("Nhập tên sách mới:");
+                        let updated = false;
+                        for (let i = 0; i < libraries.length; i++) {
+                            if (libraries[i] === oldName) {
+                                libraries[i] = newName;
+                                updated = true;
+                                break;
+                            }
+                        }
+                        console.log(updated ? "Cập nhật thành công" : "Sách không tồn tại");
+                        break;
+
+                    case 5:
+                        let reversed = [];
+                        for (let i = libraries.length - 1; i >= 0; i--) {
+                            reversed.push(libraries[i]);
+                        }
+                        libraries = reversed;
+                        for (let i = 0; i < libraries.length; i++) {
+                            console.log(i + ": " + libraries[i]);
+                        }
+                        break;
+
+                    case 6:
+                        let otherBranch = ["Sách Kỹ Năng", "Truyện Tranh"];
+                        for (let i = 0; i < otherBranch.length; i++) {
+                            libraries.push(otherBranch[i]);
+                        }
+                        console.log("Đã gộp kho sách thành công");
+                        break;
+
+                    case 7:
+                        console.log("Hẹn gặp lại!");
+                        break;
+
+                    default:
+                        console.log("Lựa chọn không hợp lệ");
+                }
+
+                if (choice === 7) break;
+            }
+        }
+
+    </script>
+</body>
+
+</html>

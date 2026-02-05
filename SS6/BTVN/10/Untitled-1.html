@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let arr = [];
+        let choice;
+
+        while (true) {
+            choice = Number(prompt(
+                `================== MENU ===================
+1. Nhập số phần tử và giá trị các phần tử
+2. In ra giá trị các phần tử đang quản lý
+3. In ra các phần tử chẵn, tính tổng và sắp xếp giảm dần
+4. In ra giá trị lớn nhất, nhỏ nhất và vị trí của chúng
+5. In ra các số nguyên tố và tính tổng
+6. Nhập một số và đếm số lần xuất hiện
+7. Thêm một phần tử vào vị trí chỉ định
+8. Xóa một phần tử theo giá trị
+9. Sắp xếp mảng tăng dần hoặc giảm dần
+0. Thoát
+===========================================
+Lựa chọn của bạn:`));
+
+            switch (choice) {
+                case 1:
+                    let n = Number(prompt("Nhập số phần tử:"));
+                    if (n <= 0) {
+                        alert("Số phần tử không hợp lệ");
+                        break;
+                    }
+                    arr = [];
+                    for (let i = 0; i < n; i++) {
+                        arr.push(Number(prompt("Nhập phần tử thứ " + i)));
+                    }
+                    break;
+
+                case 2:
+                    alert(arr.length === 0 ? "Mảng rỗng" : arr);
+                    break;
+
+                case 3:
+                    let evenArr = [];
+                    let sumEven = 0;
+                    for (let i = 0; i < arr.length; i++) {
+                        if (arr[i] % 2 === 0) {
+                            evenArr.push(arr[i]);
+                            sumEven += arr[i];
+                        }
+                    }
+                    for (let i = 0; i < evenArr.length - 1; i++) {
+                        for (let j = i + 1; j < evenArr.length; j++) {
+                            if (evenArr[i] < evenArr[j]) {
+                                let temp = evenArr[i];
+                                evenArr[i] = evenArr[j];
+                                evenArr[j] = temp;
+                            }
+                        }
+                    }
+                    alert(evenArr.length === 0 ? "Không có số chẵn" : evenArr + "\nTổng: " + sumEven);
+                    break;
+
+                case 4:
+                    if (arr.length === 0) {
+                        alert("Mảng rỗng");
+                        break;
+                    }
+                    let max = arr[0], min = arr[0];
+                    let maxPos = 0, minPos = 0;
+                    for (let i = 1; i < arr.length; i++) {
+                        if (arr[i] > max) {
+                            max = arr[i];
+                            maxPos = i;
+                        }
+                        if (arr[i] < min) {
+                            min = arr[i];
+                            minPos = i;
+                        }
+                    }
+                    alert("Max: " + max + " (vị trí " + maxPos + ")\nMin: " + min + " (vị trí " + minPos + ")");
+                    break;
+
+                case 5:
+                    let primeArr = [];
+                    let primeSum = 0;
+                    for (let i = 0; i < arr.length; i++) {
+                        let num = arr[i];
+                        if (num > 1) {
+                            let isPrime = true;
+                            for (let j = 2; j <= Math.sqrt(num); j++) {
+                                if (num % j === 0) {
+                                    isPrime = false;
+                                    break;
+                                }
+                            }
+                            if (isPrime) {
+                                primeArr.push(num);
+                                primeSum += num;
+                            }
+                        }
+                    }
+                    alert(primeArr.length === 0 ? "Không có số nguyên tố" : primeArr + "\nTổng: " + primeSum);
+                    break;
+
+                case 6:
+                    let x = Number(prompt("Nhập số cần đếm:"));
+                    let count = 0;
+                    for (let i = 0; i < arr.length; i++) {
+                        if (arr[i] === x) count++;
+                    }
+                    alert(count);
+                    break;
+
+                case 7:
+                    let value = Number(prompt("Nhập giá trị cần thêm:"));
+                    let pos = Number(prompt("Nhập vị trí cần thêm:"));
+                    if (pos < 0 || pos > arr.length) {
+                        alert("Vị trí không hợp lệ");
+                        break;
+                    }
+                    for (let i = arr.length; i > pos; i--) {
+                        arr[i] = arr[i - 1];
+                    }
+                    arr[pos] = value;
+                    break;
+
+                case 8:
+                    let del = Number(prompt("Nhập giá trị cần xóa:"));
+                    let newArr = [];
+                    for (let i = 0; i < arr.length; i++) {
+                        if (arr[i] !== del) {
+                            newArr.push(arr[i]);
+                        }
+                    }
+                    arr = newArr;
+                    break;
+
+                case 9:
+                    let type = prompt("Nhập 't' để tăng, 'g' để giảm:");
+                    for (let i = 0; i < arr.length - 1; i++) {
+                        for (let j = i + 1; j < arr.length; j++) {
+                            if ((type === 't' && arr[i] > arr[j]) || (type === 'g' && arr[i] < arr[j])) {
+                                let temp = arr[i];
+                                arr[i] = arr[j];
+                                arr[j] = temp;
+                            }
+                        }
+                    }
+                    alert(arr);
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    alert("Lựa chọn không hợp lệ");
+            }
+
+            if (choice === 0) break;
+        }
+
+    </script>
+</body>
+
+</html>
